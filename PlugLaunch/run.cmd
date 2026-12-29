@@ -1,5 +1,5 @@
 @echo off
-rem PlugLaunch engine. Lives in PlugLaunch\ next to modules\ and runtimes\.
+rem PlugLaunch 1.0.0 engine. Lives in PlugLaunch\ next to modules\ and runtimes\.
 rem The app config .cmd sets APP, MODULES and CONFIG_DIR, then calls this.
 rem APP is relative to CONFIG_DIR (the app folder).
 rem MODULES are plain names (ucrt, dotnet8, dotnet10, java, ...).

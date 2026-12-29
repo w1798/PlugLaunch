@@ -135,3 +135,7 @@ Only when a component needs special environment variables: copy `PlugLaunch\modu
 - DLLs next to the exe win over PATH components. A stale same-named DLL beside the app makes a module look ineffective; remove it.
 - `.cmd` files are plain ASCII (valid UTF-8), no BOM, CRLF line endings. The repo `.gitattributes` keeps `.cmd` and `.txt` files at CRLF.
 - PATH and environment changes apply to the launched app only; nothing is left behind when it closes.
+
+## Version history
+
+- 1.0.0 (2026-12-29): First release. Auto-load with flat/categorized lookup, dotnet and Java auto-detection, three-line config format (APP / MODULES / ROOT), bilingual docs and examples.

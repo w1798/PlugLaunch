@@ -144,3 +144,7 @@ Java、Python、Node、Go、PHP、FFmpeg、Git、7-Zip 等同理：資料夾放�
 - exe 同目錄的 DLL 優先於 PATH 裡的元件 DLL。程式旁邊若留有舊版同名 DLL，會先被載入，模組看起來像沒生效，把舊檔移走即可。
 - `.cmd` 檔案內容全是 ASCII（合法的 UTF-8），不要加 BOM，換行保持 CRLF。repo 裡的 `.gitattributes` 已規定 .cmd 和 .txt 保持 CRLF。
 - PATH 和環境變數只改這次啟動，不動系統設定；程式關閉後不留痕跡。
+
+## 版本紀錄
+
+- 1.0.0（2026-12-29）：首次發布。自動載入（平放／分類雙路徑）、dotnet 與 Java 自動偵測、設定檔三行格式（APP／MODULES／ROOT）、中英說明與範例。
