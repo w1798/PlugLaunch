@@ -1,0 +1,18 @@
+@echo off
+rem OPTIONAL custom module. Auto-load already handles most runtimes:
+rem PlugLaunch\<name>\ or PlugLaunch\runtimes\<name>\ goes on PATH,
+rem dotnet.exe sets DOTNET_ROOT, bin\java.exe sets JAVA_HOME.
+rem Only write a custom module when a runtime needs special variables.
+rem Copy this file to PlugLaunch\modules\<name>.cmd; it then runs
+rem instead of auto-load for that name. Change NAME and CHECK,
+rem and adjust NAME_DIR if the runtime sits flat in PlugLaunch\.
+if not defined BASE set "BASE=%~dp0..\"
+set "NAME_DIR=%BASE%runtimes\NAME"
+if not exist "%NAME_DIR%\CHECK" (
+    echo [ERROR] NAME not found: %NAME_DIR%
+    exit /b 1
+)
+set "PATH=%NAME_DIR%;%PATH%"
+rem Set special variables here, e.g.:
+rem set "SOME_HOME=%NAME_DIR%"
+exit /b 0
