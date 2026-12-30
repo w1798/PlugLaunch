@@ -27,10 +27,10 @@ portable\
       vcredist\
   FKeyStudio\            程式資料夾，跟 PlugLaunch 同一層
     FKeyStudio.exe
-    FKeyStudio.cmd       設定檔，跟 exe 放一起
+    FKeyStudio.cmd       設定檔，跟 exe 放一起（.cmd 可見版／.vbs 靜默版擇一）
   ChalkLayer\
     ChalkLayer.exe
-    ChalkLayer.cmd
+    ChalkLayer.cmd       （或 ChalkLayer.vbs 靜默版）
   examples\              設定檔範例
 ```
 
@@ -43,12 +43,12 @@ portable\
 
 1. 把 `PlugLaunch` 資料夾放到你的 portable 根目錄，跟程式資料夾同一層。
 2. 把要用的元件放進 `PlugLaunch\` 或 `PlugLaunch\runtimes\`，例如 UCRT 的 DLL 放進 `PlugLaunch\runtimes\UCRT\`。
-3. 從 `examples\` 複製一個設定檔到程式資料夾，改名跟程式同名（如 `FKeyStudio.cmd`），只改最上面三行。
+3. 從 `examples\` 複製一個設定檔到程式資料夾，改名跟程式同名（如 `FKeyStudio.cmd`，或靜默版 `FKeyStudio.vbs`），只改最上面幾行。
 4. 執行設定檔，程式就帶著元件啟動了。
 
 ## 設定檔
 
-設定檔放在程式資料夾裡，跟 exe 同目錄。只改最上面三行，以下不動：
+設定檔放在程式資料夾裡，跟 exe 同目錄，有 .cmd 可見版和 .vbs 靜默版兩種（靜默版見下方「靜默啟動」）。以下是 .cmd 版，只改最上面三行，以下不動：
 
 ```bat
 @echo off

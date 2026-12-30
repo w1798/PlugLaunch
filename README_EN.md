@@ -27,7 +27,7 @@ portable\
       vcredist\
   FKeyStudio\            app folder, next to PlugLaunch
     FKeyStudio.exe
-    FKeyStudio.cmd       config, next to the exe
+    FKeyStudio.cmd       config, next to the exe (.cmd visible or .vbs silent)
   examples\              config examples
 ```
 
@@ -40,12 +40,12 @@ Component folders can live in either place, or mixed:
 
 1. Put the `PlugLaunch` folder in your portable root, next to your app folders.
 2. Put components in `PlugLaunch\` or `PlugLaunch\runtimes\`, e.g. UCRT DLLs in `PlugLaunch\runtimes\UCRT\`.
-3. Copy a config from `examples\` into the app folder, rename it after the app (e.g. `FKeyStudio.cmd`), and edit only the top three lines.
+3. Copy a config from `examples\` into the app folder, rename it after the app (e.g. `FKeyStudio.cmd`, or the silent `FKeyStudio.vbs`), and edit only the top lines.
 4. Run the config; the app starts with its components loaded.
 
 ## Config file
 
-The config sits next to the exe. Edit only the top three lines:
+The config sits next to the exe, in .cmd (visible) or .vbs (silent, see "Silent launch" below) form. The .cmd form edits only the top three lines:
 
 ```bat
 @echo off
