@@ -31,7 +31,8 @@ portable\
   ChalkLayer\
     ChalkLayer.exe
     ChalkLayer.cmd       （或 ChalkLayer.vbs 靜默版）
-  examples\              設定檔範例
+  RootConfig.cmd        另一種放法：設定檔放根目錄（或 RootConfig.vbs 靜默版）
+  examples\              設定檔範例（ChalkLayer／FKeyStudio／RootConfig 各有 .cmd／.vbs）
 ```
 
 元件資料夾有兩種放法，擇一即可，也可以混著放：

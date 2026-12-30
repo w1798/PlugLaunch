@@ -28,7 +28,11 @@ portable\
   FKeyStudio\            app folder, next to PlugLaunch
     FKeyStudio.exe
     FKeyStudio.cmd       config, next to the exe (.cmd visible or .vbs silent)
-  examples\              config examples
+  ChalkLayer\
+    ChalkLayer.exe
+    ChalkLayer.cmd       (or ChalkLayer.vbs, silent)
+  RootConfig.cmd        alternative: config in the root (or RootConfig.vbs, silent)
+  examples\              config examples (ChalkLayer / FKeyStudio / RootConfig, .cmd and .vbs each)
 ```
 
 Component folders can live in either place, or mixed:
