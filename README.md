@@ -128,6 +128,22 @@ Java、Python、Node、Go、PHP、FFmpeg、Git、7-Zip 等同理：資料夾放�
 - 一支程式只載入一個 dotnet 模組（`DOTNET_ROOT` 只有一個，同時寫 `dotnet8 dotnet9` 會以後者為準）。
 - .NET 8/9/10 不支援 Windows 7，portable runtime 也救不了；.NET 模組是給 Windows 10/11 免安裝載入用的。Win7 能靠 UCRT 模組跑的是 AutoHotkey 這類原生程式。
 
+## 靜默啟動（.vbs 設定檔）
+
+.cmd 設定檔執行時會閃一下主控台視窗，腳本本身無法隱藏（Windows 在第一行執行前就先開視窗）。要完全無聲，改用 .vbs 設定檔：設定直接寫在 .vbs 裡，.vbs 把參數設成環境變數後直接呼叫 `PlugLaunch\run.cmd`，不需要 .cmd 設定檔，也不需要轉換腳本。鏈路是 `ChalkLayer.vbs -> PlugLaunch\run.cmd -> ChalkLayer.exe`。
+
+從 `examples\` 複製 .vbs 範例到程式資料夾，只改最上面四行：
+
+```vbs
+' ===== Edit only these four lines =====
+APP = "ChalkLayer.exe"
+MODULES = "dotnet8"
+ROOT = "..\"
+HIDE = 1
+```
+
+`APP`／`MODULES`／`ROOT` 意思與 .cmd 版相同；`HIDE = 1` 靜默無視窗，`HIDE = 0` 顯示視窗除錯。靜默模式出錯時不會卡住：引擎不 pause、回傳錯誤碼，.vbs 跳出 MsgBox 提示把 HIDE 改 0 看錯誤。模組載入（自動載入與 `modules\` 自訂腳本）與 .cmd 版完全相同，不用改；自訂模組裡不要放 `pause`、`set /p`、`choice` 等互動指令，隱藏視窗會卡住。.vbs 內容保持全 ASCII，不要加中文註解（VBScript 用系統編碼讀，UTF-8 中文會亂碼）。
+
 ## 自訂模組
 
 只有元件需要特殊環境變數、自動載入不夠時，才需要寫自訂模組：複製 `PlugLaunch\modules\_template.cmd.txt` 為 `PlugLaunch\modules\<名字>.cmd`，照範本改名字和檢查檔案。有這個檔時它會取代該名字的自動載入。
@@ -147,4 +163,5 @@ Java、Python、Node、Go、PHP、FFmpeg、Git、7-Zip 等同理：資料夾放�
 
 ## 版本紀錄
 
+- 1.0.1（2026-12-30）：新增靜默啟動 .vbs 設定檔（設定寫在 .vbs、直接呼叫 run.cmd，HIDE 開關，錯誤跳 MsgBox 不卡住），範例加 ChalkLayer.vbs／FKeyStudio.vbs。
 - 1.0.0（2026-12-29）：首次發布。自動載入（平放／分類雙路徑）、dotnet 與 Java 自動偵測、設定檔三行格式（APP／MODULES／ROOT）、中英說明與範例。

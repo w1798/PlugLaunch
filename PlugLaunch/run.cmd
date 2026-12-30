@@ -1,6 +1,8 @@
 @echo off
-rem PlugLaunch 1.0.0 engine. Lives in PlugLaunch\ next to modules\ and runtimes\.
-rem The app config .cmd sets APP, MODULES and CONFIG_DIR, then calls this.
+rem PlugLaunch 1.0.1 engine. Lives in PlugLaunch\ next to modules\ and runtimes\.
+rem The app config (.cmd, or .vbs via environment variables) sets
+rem APP, MODULES and CONFIG_DIR, then calls this. PLUGLAUNCH_SILENT=1
+rem suppresses pause on errors so a hidden launch never hangs.
 rem APP is relative to CONFIG_DIR (the app folder).
 rem MODULES are plain names (ucrt, dotnet8, dotnet10, java, ...).
 rem Lookup order for each name:
@@ -15,7 +17,7 @@ set "BASE=%~dp0"
 
 if not defined APP (
     echo [ERROR] APP is not set in the app config.
-    pause
+    if not defined PLUGLAUNCH_SILENT pause
     exit /b 1
 )
 
@@ -27,7 +29,7 @@ for %%M in (%MODULES%) do (
 goto :modules_done
 
 :fail
-pause
+if not defined PLUGLAUNCH_SILENT pause
 exit /b 1
 
 :load_module
@@ -88,7 +90,7 @@ if defined CONFIG_DIR (
 
 if not exist "%APP_PATH%" (
     echo [ERROR] App not found: %APP_PATH%
-    pause
+    if not defined PLUGLAUNCH_SILENT pause
     exit /b 1
 )
 

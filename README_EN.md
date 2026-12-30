@@ -119,6 +119,22 @@ Java, Python, Node, Go, PHP, FFmpeg, Git, 7-Zip, and the like work the same way.
 - Load only one dotnet module per app (`DOTNET_ROOT` holds one value; `dotnet8 dotnet9` together means the later wins).
 - .NET 8/9/10 do not support Windows 7, and a portable runtime does not change that; the .NET modules are for install-free use on Windows 10/11. On Windows 7, the UCRT module serves native apps such as AutoHotkey.
 
+## Silent launch (.vbs config)
+
+A .cmd config flashes a console window; the script cannot hide it (Windows opens the window before the first line runs). For a fully silent start, use a .vbs config instead: the settings live in the .vbs, which passes them as environment variables and calls `PlugLaunch\run.cmd` directly. No .cmd config and no conversion script needed. The chain is `ChalkLayer.vbs -> PlugLaunch\run.cmd -> ChalkLayer.exe`.
+
+Copy a .vbs example from `examples\` into the app folder and edit only the top four lines:
+
+```vbs
+' ===== Edit only these four lines =====
+APP = "ChalkLayer.exe"
+MODULES = "dotnet8"
+ROOT = "..\"
+HIDE = 1
+```
+
+`APP` / `MODULES` / `ROOT` mean the same as in the .cmd config; `HIDE = 1` is silent, `HIDE = 0` shows the window for debugging. Errors in silent mode never hang: the engine skips pause, returns an error code, and the .vbs shows a MsgBox telling you to set HIDE = 0 to see the error. Module loading (auto-load and `modules\` custom scripts) is unchanged; keep interactive commands (`pause`, `set /p`, `choice`) out of custom modules, they would hang in the hidden window. Keep .vbs files plain ASCII with no non-English comments (VBScript reads the system codepage, UTF-8 text garbles).
+
 ## Custom modules
 
 Only when a component needs special environment variables: copy `PlugLaunch\modules\_template.cmd.txt` to `PlugLaunch\modules\<name>.cmd` and adapt it. Its presence replaces auto-load for that name.
@@ -138,4 +154,5 @@ Only when a component needs special environment variables: copy `PlugLaunch\modu
 
 ## Version history
 
+- 1.0.1 (2026-12-30): Silent .vbs config (settings in the .vbs, calls run.cmd directly, HIDE switch, MsgBox on error instead of hanging); ChalkLayer.vbs / FKeyStudio.vbs examples added.
 - 1.0.0 (2026-12-29): First release. Auto-load with flat/categorized lookup, dotnet and Java auto-detection, three-line config format (APP / MODULES / ROOT), bilingual docs and examples.

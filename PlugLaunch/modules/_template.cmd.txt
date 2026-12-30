@@ -3,6 +3,8 @@ rem OPTIONAL custom module. Auto-load already handles most runtimes:
 rem PlugLaunch\<name>\ or PlugLaunch\runtimes\<name>\ goes on PATH,
 rem dotnet.exe sets DOTNET_ROOT, bin\java.exe sets JAVA_HOME.
 rem Only write a custom module when a runtime needs special variables.
+rem Silent (.vbs) launch: no pause, set /p or choice in here; the
+rem hidden window would hang. Report errors with exit /b 1 instead.
 rem Copy this file to PlugLaunch\modules\<name>.cmd; it then runs
 rem instead of auto-load for that name. Change NAME and CHECK,
 rem and adjust NAME_DIR if the runtime sits flat in PlugLaunch\.
